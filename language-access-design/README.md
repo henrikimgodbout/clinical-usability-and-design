@@ -1,6 +1,6 @@
 # Being Understood: Language Access in Healthcare
 
-**Inclusive design project (BMEG 455, UBC, six-person team).** Design specifications to help Spanish-speaking adults with limited English proficiency communicate with healthcare providers in Metro Vancouver.
+**Inclusive design project (BMEG 455, UBC, Group 14: Henri Kim Godbout, Josh Njongwe, Sanad Badawi, Ehi Itua, Jimmy Tsai and Jun Jang).** Design specifications to help Spanish-speaking adults with limited English proficiency communicate with healthcare providers in Metro Vancouver.
 
 ## The problem
 

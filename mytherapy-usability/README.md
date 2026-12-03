@@ -6,7 +6,7 @@
 
 ## Method
 
-- **Participant:** one adult with no prior experience of the app. **Moderator:** me.
+- **Participant:** one adult with no prior experience of the app. **Moderator:** me, with evaluation partner Emily Boyle.
 - **Scenario:** a fictional prescription label (metformin 500 mg extended-release, one tablet twice daily) for a relative.
 - **Three tasks, in order:**
   1. Create the medication profile with 8:00 AM and 8:00 PM reminders, 20 tablets remaining and a six-tablet refill threshold, then find and confirm the refill reminder date.
