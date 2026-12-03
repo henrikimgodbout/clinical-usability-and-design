@@ -1,0 +1,978 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>Teen Athlete Recovery Tracker</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout concept: a calm paper app with one dark hero per screen and a single
+   bright accent. One typeface, big tight numbers over small uppercase labels,
+   soft-lift cards, pill buttons, sheets with grabbers, a frosted tab bar. */
+:root {
+  --paper: #F7F8FA; --raised: #FFFFFF; --sunken: #EFF1F5; --bench: #E9ECF2;
+  --ink-900: #0B1220; --ink-800: #161F2E; --ink-700: #2A3445; --ink-500: #5C6678; --ink-400: #8892A3; --ink-300: #B0B8C5; --ink-200: #D5DAE3; --ink-100: #E8ECF2;
+  --brand: #5CE1E6; --brand-600: #3FC8CD; --brand-text: #0E7C80; --tint12: rgba(92, 225, 230, .14); --tint08: rgba(92, 225, 230, .08);
+  --hero: #0B1220; --hero-line: rgba(255, 255, 255, .12); --hero-soft: rgba(255, 255, 255, .06); --hero-mute: #B0B8C5;
+  --on-brand: #0B1220;
+  --hair: rgba(11, 18, 32, .06); --hair-strong: rgba(11, 18, 32, .12); --card-line: rgba(11, 18, 32, .04);
+  --c-train: #0A9399; --c-sleep: #6A5AE0; --c-fresh: #C4860A;
+  --p-train: #5CE1E6; --p-sleep: #A18FFF; --p-fresh: #FFC94D;
+  --ok: #1F8A5C; --ok-tint: rgba(31, 138, 92, .10);
+  --warn: #B5751A; --warn-tint: rgba(181, 117, 26, .10);
+  --calm: #4257C9; --calm-tint: rgba(66, 87, 201, .10);
+  --shadow-card: 0 8px 18px rgba(11, 18, 32, .06);
+  --shadow-hero: 0 14px 28px rgba(11, 18, 32, .22);
+  --shadow-sheet: 0 -8px 30px rgba(11, 18, 32, .18);
+  --tabbar: rgba(247, 248, 250, .78);
+  --font: "Plus Jakarta Sans", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0B1220; --raised: #161F2E; --sunken: #080E19; --bench: #060A12;
+    --ink-900: #F1F5F9; --ink-800: #E2E8F0; --ink-700: #CBD5E1; --ink-500: #94A3B8; --ink-400: #64748B; --ink-300: #475569; --ink-200: #334155; --ink-100: #1E293B;
+    --brand-text: #7EE8EC; --hero: #1B2637;
+    --hair: rgba(241, 245, 249, .06); --hair-strong: rgba(241, 245, 249, .12); --card-line: rgba(241, 245, 249, .06);
+    --c-train: #1FA9AF; --c-sleep: #8E7CF5; --c-fresh: #C9911A;
+    --ok: #34D399; --ok-tint: rgba(52, 211, 153, .12);
+    --warn: #FBBF24; --warn-tint: rgba(251, 191, 36, .12);
+    --calm: #A3B3FF; --calm-tint: rgba(163, 179, 255, .12);
+    --shadow-card: none; --shadow-hero: none; --tabbar: rgba(11, 18, 32, .78);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0B1220; --raised: #161F2E; --sunken: #080E19; --bench: #060A12;
+  --ink-900: #F1F5F9; --ink-800: #E2E8F0; --ink-700: #CBD5E1; --ink-500: #94A3B8; --ink-400: #64748B; --ink-300: #475569; --ink-200: #334155; --ink-100: #1E293B;
+  --brand-text: #7EE8EC; --hero: #1B2637;
+  --hair: rgba(241, 245, 249, .06); --hair-strong: rgba(241, 245, 249, .12); --card-line: rgba(241, 245, 249, .06);
+  --c-train: #1FA9AF; --c-sleep: #8E7CF5; --c-fresh: #C9911A;
+  --ok: #34D399; --ok-tint: rgba(52, 211, 153, .12);
+  --warn: #FBBF24; --warn-tint: rgba(251, 191, 36, .12);
+  --calm: #A3B3FF; --calm-tint: rgba(163, 179, 255, .12);
+  --shadow-card: none; --shadow-hero: none; --tabbar: rgba(11, 18, 32, .78);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body { background: var(--bench); color: var(--ink-900); font-family: var(--font); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; font-size: inherit; font-weight: inherit; }
+
+/* Type scale */
+.title1 { font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.7px; }
+.title2 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.4px; }
+.title3 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.2px; }
+.label { font-size: 15px; line-height: 20px; font-weight: 600; }
+.caption { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-500); }
+.eyebrow { font-size: 11.5px; line-height: 16px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--brand-text); }
+.num-l { font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.num-m { font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.unit { font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0; color: var(--ink-500); }
+
+/* Bench */
+.bench { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.stand { flex: none; }
+.device { width: 414px; height: 880px; padding: 12px; border-radius: 60px; background: #14171D; box-shadow: 0 0 0 1.5px #3B404B, 0 0 0 3px #0C0E13, 0 34px 70px rgba(11, 18, 32, .28); transform-origin: top left; }
+.glass { position: relative; width: 390px; height: 856px; border-radius: 48px; overflow: hidden; background: var(--paper); isolation: isolate; }
+.status { position: absolute; z-index: 3; inset: 0 0 auto; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 12px 32px 0 40px; font-weight: 700; font-size: 15px; letter-spacing: -.2px; pointer-events: none; font-variant-numeric: tabular-nums; }
+.island { position: absolute; left: 50%; top: 11px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; }
+.status svg { display: block; }
+.status-r { display: flex; align-items: center; gap: 6px; color: var(--ink-900); }
+.home { position: absolute; z-index: 4; bottom: 8px; left: 50%; width: 136px; height: 5px; margin-left: -68px; border-radius: 3px; background: var(--ink-900); pointer-events: none; }
+
+/* Presenter panel */
+.panel { width: 290px; flex: none; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.panel h1 { font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -.8px; text-wrap: balance; }
+.panel .sub { margin-top: 8px; }
+.scenarios { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.scn { display: block; width: 100%; text-align: left; padding: 12px 14px; border-radius: 16px; background: var(--raised); border: 1px solid var(--card-line); transition: transform .15s; }
+.scn:active { transform: scale(.98); }
+.scn span { display: block; }
+.scn[aria-pressed="true"] { background: var(--ink-900); color: var(--paper); }
+.scn[aria-pressed="true"] .caption { color: var(--paper); opacity: .72; }
+.flist { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.flist li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; font-size: 13.5px; line-height: 19px; font-weight: 500; color: var(--ink-700); }
+.flist b { display: inline-grid; place-items: center; height: 20px; border-radius: 6px; background: var(--tint12); color: var(--brand-text); font-size: 11.5px; font-weight: 700; }
+#notes { min-height: 214px; }
+#notes .caption { margin-top: 10px; }
+
+/* Screen scaffolding */
+.screen { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; scrollbar-width: none;
+  padding-block: 62px 110px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.screen::-webkit-scrollbar { display: none; }
+.screen > * { flex: none; }
+.screen.enter > * { animation: rise .46s cubic-bezier(.2, .8, .2, 1) both; }
+.screen.enter > *:nth-child(2) { animation-delay: 50ms; } .screen.enter > *:nth-child(3) { animation-delay: 100ms; }
+.screen.enter > *:nth-child(4) { animation-delay: 150ms; } .screen.enter > *:nth-child(n+5) { animation-delay: 190ms; }
+@keyframes rise { from { opacity: .4; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 0 4px 4px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--brand); color: var(--on-brand); font-weight: 800; font-size: 16px; }
+.section { padding: 8px 4px 0; }
+
+/* Hero */
+.hero { background: var(--hero); color: #FFFFFF; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-hero); }
+.hero .caption { color: var(--hero-mute); }
+.hero .eyebrow { color: var(--brand); }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hero-title { font-size: 30px; line-height: 35px; font-weight: 800; letter-spacing: -1px; margin-top: 4px; text-wrap: balance; }
+.wellbtn { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--hero-soft); border: 1px solid var(--hero-line); color: #FFFFFF; transition: transform .15s; }
+.wellbtn:active { transform: scale(.94); }
+.stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.axis { font-size: 13px; font-weight: 600; fill: #FFFFFF; font-family: var(--font); cursor: pointer; }
+.tick { font-size: 10px; font-weight: 500; fill: var(--hero-mute); font-family: var(--font); font-variant-numeric: tabular-nums; }
+.rr { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 1; }
+.area { stroke-width: 2; stroke-linejoin: round; fill-opacity: .18; }
+.area.usual { fill: var(--p-fresh); stroke: var(--p-fresh); }
+.area.week { fill: var(--p-sleep); stroke: var(--p-sleep); }
+.area.today { fill: var(--p-train); stroke: var(--p-train); fill-opacity: .42; }
+.vertex { fill: var(--p-train); }
+.legend { display: flex; justify-content: center; gap: 16px; margin-top: 10px; font-size: 12.5px; line-height: 16px; font-weight: 600; color: #FFFFFF; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.strip3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hero-line); padding-top: 12px; }
+.strip3.four { grid-template-columns: 1.16fr .92fr .96fr .96fr; }
+.strip3.four .cell { padding-left: 9px; }
+.strip3.four .cell:first-child { padding-left: 0; }
+.strip3.four .lab { font-size: 11.5px; }
+.strip3.four .word { font-size: 12px; }
+.strip3.four .num-m { font-size: 20px; }
+.cell { text-align: left; padding: 0 0 0 12px; border-left: 1px solid var(--hero-line); display: flex; flex-direction: column; gap: 1px; min-width: 0; color: #FFFFFF; transition: transform .15s; }
+.cell:first-child { padding-left: 0; border-left: 0; }
+.cell:active { transform: scale(.97); }
+.cell .lab { display: flex; gap: 6px; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--hero-mute); }
+.cell .word { font-size: 12.5px; line-height: 17px; font-weight: 500; color: var(--hero-mute); }
+.cell .word.off { color: #FFFFFF; font-weight: 600; }
+.cell .unit { color: var(--hero-mute); }
+.pbar { display: flex; gap: 5px; margin-top: 10px; }
+.pbar i { flex: 1; height: 6px; border-radius: 3px; background: var(--hero-line); }
+.pbar i.on { background: var(--brand); }
+
+/* Buttons */
+.herobtn, .btn { min-height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 20px; font-size: 15px; line-height: 20px; font-weight: 600; background: var(--brand); color: var(--on-brand); transition: transform .15s, background .15s; box-shadow: 0 8px 16px rgba(92, 225, 230, .22); }
+.herobtn:active, .btn:active { transform: scale(.98); background: var(--brand-600); }
+.herobtn[disabled] { background: var(--hero-soft); color: #FFFFFF; box-shadow: none; cursor: default; border: 1px solid var(--hero-line); }
+.btn.ghost { background: var(--raised); color: var(--ink-900); box-shadow: none; border: 1px solid var(--ink-200); }
+.btn.onhero { background: var(--hero-soft); color: #FFFFFF; box-shadow: none; border: 1px solid var(--hero-line); min-height: 44px; }
+.ic { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Cards, tiles, rows */
+.group { background: var(--raised); border-radius: 24px; border: 1px solid var(--card-line); box-shadow: var(--shadow-card); overflow: hidden; }
+.group.padded { padding: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { background: var(--raised); border-radius: 24px; border: 1px solid var(--card-line); box-shadow: var(--shadow-card); padding: 16px; display: flex; flex-direction: column; min-width: 0; }
+.tile .num-m { margin-top: 10px; }
+.tile .caption { margin-top: 4px; }
+.weekdots { display: flex; gap: 5px; margin-top: 10px; }
+.weekdots i { width: 16px; height: 16px; border-radius: 50%; background: var(--sunken); display: grid; place-items: center; color: var(--on-brand); }
+.weekdots i.on { background: var(--brand); }
+.minibars { display: flex; align-items: flex-end; gap: 4px; height: 34px; margin-top: 10px; }
+.minibars i { flex: 1; border-radius: 3px; background: var(--c-train); min-height: 3px; }
+.minibars i.none { background: var(--ink-200); }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; width: 100%; text-align: left; border-top: 1px solid var(--hair); }
+.row:first-child { border-top: 0; }
+button.row:active { background: var(--tint08); }
+.row-main { flex: 1; min-width: 0; }
+.iconwell { width: 34px; height: 34px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--tint12); color: var(--brand-text); }
+.iconwell.big { width: 42px; height: 42px; border-radius: 14px; }
+.nudge { display: flex; gap: 12px; align-items: flex-start; }
+.done { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--on-brand); }
+.chev { color: var(--ink-400); flex: none; }
+.linkbtn { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--brand-text); }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* Week bars */
+.wb { position: relative; margin-top: 10px; }
+.wb-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 100%; }
+.wb-col { display: flex; align-items: flex-end; justify-content: center; height: 100%; }
+.wb-bar { display: block; width: 100%; max-width: var(--bar, 28px); border-radius: 6px; transition: height .3s cubic-bezier(.2, .8, .2, 1); }
+.wb-labs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 8px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-500); }
+.wb-labs b { color: var(--ink-900); font-weight: 700; }
+.wb svg { position: absolute; left: 0; right: 0; width: 100%; height: 2px; pointer-events: none; overflow: visible; }
+.chart { --bar: 18px; }
+.chart + .chart { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.chartvalue { font-size: 13px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.series { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; line-height: 18px; font-weight: 700; }
+
+/* Week hero */
+.minis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.mini { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0 5px; border-radius: 14px; font-size: 11.5px; line-height: 15px; font-weight: 600; color: var(--hero-mute); border: 1px solid transparent; }
+.mini svg { width: 100%; max-width: 46px; height: auto; overflow: visible; }
+.mini[aria-pressed="true"] { background: var(--hero-soft); border-color: var(--hero-line); color: #FFFFFF; }
+.mini .rr { stroke: rgba(255, 255, 255, .2); stroke-width: 1.6; }
+.mini .area { stroke-width: 3.5; }
+.herorow { border-top: 1px solid var(--hero-line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+.hero .pill { background: rgba(255, 255, 255, .1); color: #FFFFFF; }
+details summary { cursor: pointer; font-size: 15px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(90deg); }
+.numbers { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.numbers th { font-weight: 600; color: var(--ink-500); }
+.numbers th, .numbers td { text-align: right; padding: 6px 2px; border-top: 1px solid var(--hair); }
+.numbers th:first-child, .numbers td:first-child { text-align: left; }
+
+/* Log */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; background: var(--sunken); border-radius: 14px; padding: 3px; }
+.seg button { min-height: 38px; padding: 6px; border-radius: 12px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-500); border: 1px solid transparent; transition: background .15s; }
+.seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink-900); border-color: var(--hair-strong); }
+.dayrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.daypick { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 0 6px; border-radius: 16px; font-size: 11.5px; line-height: 15px; font-weight: 600; color: var(--ink-500); background: var(--raised); border: 1px solid var(--card-line); transition: transform .15s; }
+.daypick:active { transform: scale(.96); }
+.daypick b { font-size: 16px; line-height: 20px; font-weight: 700; color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.daypick.empty { background: transparent; border: 1px dashed var(--ink-300); }
+.daypick[aria-pressed="true"] { background: var(--ink-900); color: var(--paper); border-color: var(--ink-900); }
+.daypick[aria-pressed="true"] b { color: var(--paper); }
+.fieldcard { display: flex; flex-direction: column; gap: 12px; }
+.stepper { display: flex; align-items: center; gap: 8px; flex: none; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); border: 1px solid var(--hair-strong); transition: transform .15s; }
+.stepper button:active { transform: scale(.93); background: var(--sunken); }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; --p: 50%; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--brand-600) var(--p), var(--sunken) var(--p)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: #FFFFFF; border: 1px solid var(--hair-strong); box-shadow: 0 3px 8px rgba(11, 18, 32, .22); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--sunken); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--brand-600); }
+input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; border: 1px solid var(--hair-strong); box-shadow: 0 3px 8px rgba(11, 18, 32, .22); }
+.opts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.opt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 58px; padding: 6px 2px; border-radius: 16px; background: var(--sunken); font-size: 11px; line-height: 14px; font-weight: 600; color: var(--ink-500); text-align: center; transition: transform .15s, background .15s; }
+.opt:active { transform: scale(.96); }
+.opt b { font-size: 18px; line-height: 22px; font-weight: 700; color: var(--ink-900); }
+.opt[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+.opt[aria-pressed="true"] b { color: var(--on-brand); }
+.opts.chips .opt { min-height: 40px; border-radius: 999px; font-size: 13px; color: var(--ink-700); }
+.opts.chips .opt[aria-pressed="true"] { color: var(--on-brand); }
+.opts.cr { grid-auto-flow: row; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; }
+.opts.cr .opt { min-height: 40px; border-radius: 12px; font-size: 13px; color: var(--ink-900); padding: 0; }
+.opts.cr .opt[aria-pressed="true"] { color: var(--on-brand); }
+.ends { display: flex; justify-content: space-between; margin-top: -6px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-400); }
+
+/* You */
+.switch { position: relative; flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--ink-200); transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 5px rgba(11, 18, 32, .28); transition: transform .22s cubic-bezier(.3, 1.3, .6, 1); }
+.switch[aria-checked="true"] { background: var(--brand-600); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+.profile { display: flex; align-items: center; gap: 14px; }
+.profile .avatar { width: 56px; height: 56px; font-size: 21px; }
+.quote { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; }
+select { min-height: 36px; padding: 6px 10px; border-radius: 12px; border: 1px solid var(--hair-strong); background: var(--raised); font-size: 14px; font-weight: 600; }
+.demo-only { display: none; }
+
+/* Tab bar, sheet, toast */
+.tabs { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px calc(26px + env(safe-area-inset-bottom, 0px)); background: var(--tabbar); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-top: 1px solid var(--hair); }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .1px; color: var(--ink-400); }
+.tab .tabpill { width: 50px; height: 30px; border-radius: 15px; display: grid; place-items: center; transition: background .2s; }
+.tab[aria-current="page"] { color: var(--ink-900); }
+.tab[aria-current="page"] .tabpill { background: var(--brand); color: var(--on-brand); }
+.veil { position: absolute; z-index: 5; inset: 0; background: rgba(11, 18, 32, .42); display: flex; align-items: flex-end; animation: fade .2s ease both; }
+.sheet { width: 100%; background: var(--raised); border-radius: 28px 28px 0 0; padding: 10px 20px 34px; display: flex; flex-direction: column; gap: 12px; max-height: 82%; overflow-y: auto; box-shadow: var(--shadow-sheet); animation: sheetup .34s cubic-bezier(.2, .9, .25, 1) both; }
+.grabber { align-self: center; width: 36px; height: 5px; border-radius: 3px; background: var(--ink-200); }
+.closewell { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--raised); border: 1px solid var(--hair-strong); }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetup { from { transform: translateY(100%); } to { transform: none; } }
+.gauge { position: relative; height: 26px; }
+.gauge .track { position: absolute; left: 0; right: 0; top: 10px; height: 6px; border-radius: 3px; background: var(--sunken); }
+.gauge .band { position: absolute; top: 6px; height: 14px; border-radius: 7px; background: var(--tint12); border: 1px dashed var(--brand-600); }
+.gauge .now { position: absolute; top: 2px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 3px solid var(--raised); box-shadow: 0 2px 6px rgba(11, 18, 32, .25); }
+.how { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; }
+.toast { position: absolute; z-index: 6; left: 50%; bottom: 104px; transform: translateX(-50%); max-width: 300px; padding: 10px 16px; border-radius: 999px; background: var(--ink-900); color: var(--paper); font-weight: 600; font-size: 14px; line-height: 20px; text-align: center; white-space: nowrap; pointer-events: none; animation: toastin .28s cubic-bezier(.2, .9, .25, 1) both; display: inline-flex; gap: 8px; align-items: center; }
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (max-width: 799px) {
+  html, body { overflow: hidden; }
+  .bench { display: block; height: 100%; min-height: 0; padding: 0; }
+  .panel, .status, .home { display: none; }
+  .stand { width: 100% !important; height: 100% !important; }
+  .device { width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; background: var(--paper); transform: none !important; }
+  .glass { width: 100%; height: 100%; border-radius: 0; }
+  .screen { padding-top: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px), calc(50% - 215px)); padding-right: max(16px, env(safe-area-inset-right, 0px), calc(50% - 215px)); }
+  .tabs { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .screen { padding-bottom: 92px; }
+  .toast { bottom: 88px; }
+  .demo-only { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="bench">
+  <section class="panel" aria-label="Presenter controls">
+    <div>
+      <h1>Teen Athlete Recovery Tracker</h1>
+      <p class="caption sub">Working prototype. Sample data for Alex, 15, club soccer. Nothing leaves this page.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Sample scenario</p>
+      <div class="scenarios" id="scenarios"></div>
+    </div>
+    <div id="notes"></div>
+  </section>
+  <div class="stand" id="stand">
+    <div class="device" id="device">
+      <div class="glass" id="glass">
+        <div class="status"><span id="clock">9:41</span><span class="island"></span>
+          <span class="status-r">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" aria-hidden="true"><path d="M8.5 2.3c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8.5.6C5.700.6 3 1.700 1.100 3.600l1.200 1.200A8.800 8.800 0 0 1 8.500 2.300z"/><path d="M8.500 6.100c1.400 0 2.700.5 3.700 1.500l1.200-1.200a7 7 0 0 0-9.800 0l1.200 1.200c1-1 2.300-1.500 3.700-1.500z"/><path d="M8.500 9.800 6.300 8.900a3.100 3.100 0 0 1 4.400 0L8.500 11.500 6.300 8.900z"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.800" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.500" fill="currentColor"/><path d="M25 4.500v4c.8-.3 1.500-1.100 1.500-2s-.7-1.700-1.500-2z" fill="currentColor" opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="screen" id="screen"></div>
+        <nav class="tabs" id="tabs" aria-label="Main"></nav>
+        <div class="home"></div>
+        <div id="overlay"></div>
+        <div id="toast" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script id="logic">
+/* ---------- Pure logic: no DOM below this line until the next script block ---------- */
+const TODAY = 27, WEEK_START = 21, MIN_CHECKINS = 7;
+const FATIGUE = ['', 'Fresh', 'Good', 'Okay', 'Tired', 'Wiped'];
+const SORE = ['', 'None', 'A little', 'Some', 'A lot', 'Very sore'];
+const CR10 = ['Rest', 'Very easy', 'Easy', 'Moderate', 'Somewhat hard', 'Hard', 'Hard', 'Very hard', 'Very hard', 'Very hard', 'Maximal'];
+
+const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+const sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / a.length); };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const sessionLoad = (s) => s.minutes * s.effort;
+const dayLoad = (d) => d.sessions.reduce((sum, s) => sum + sessionLoad(s), 0);
+const isLogged = (d) => !!d.checkin || d.sessions.length > 0;
+// Daily training load, per the team document. A morning read uses yesterday until today has a session.
+const recentLoad = (days, i) => dayLoad(days[i]) || (days[i - 1] ? dayLoad(days[i - 1]) : 0);
+
+// "Your usual" is the three weeks before this one, so one rough week can't
+// redefine normal. A brand-new athlete falls back to everything logged once
+// they reach seven check-ins.
+function baseline(days) {
+  let start = 0, end = WEEK_START;
+  if (days.slice(start, end).filter((d) => d.checkin).length < MIN_CHECKINS) end = days.length;
+  const ci = days.slice(start, end).filter((d) => d.checkin).map((d) => d.checkin);
+  if (ci.length < MIN_CHECKINS) return null;
+  const firstLogged = days.findIndex(isLogged);
+  const trainingDays = days.slice(start, end).map(dayLoad).filter((v) => v > 0);
+  const span = end - Math.max(start, firstLogged);
+  const stat = (values, floor) => { const m = mean(values); return { m, s: Math.max(sd(values), floor(m)) }; };
+  return {
+    sleep: stat(ci.map((c) => c.sleep), () => 0.4),
+    fatigue: stat(ci.map((c) => c.fatigue), () => 0.4),
+    load: trainingDays.length ? stat(trainingDays, (m) => Math.max(m * 0.12, 30)) : { m: 0, s: 30 },
+    weekLoad: trainingDays.reduce((sum, v) => sum + v, 0) / (span / 7),
+  };
+}
+
+// Each z is signed so a higher value is always the easier direction.
+function evalDay(days, i, b) {
+  const d = days[i];
+  const out = { i, logged: isLogged(d), checkin: d.checkin, load: dayLoad(d), recent: recentLoad(days, i), recentToday: dayLoad(d) > 0 };
+  if (!d.checkin || !b) return out;
+  const z = {
+    train: clamp(-(out.recent - b.load.m) / b.load.s, -2.5, 2.5),
+    sleep: clamp((d.checkin.sleep - b.sleep.m) / b.sleep.s, -2.5, 2.5),
+    fresh: clamp(-(d.checkin.fatigue - b.fatigue.m) / b.fatigue.s, -2.5, 2.5),
+  };
+  return { ...out, z, off: Object.values(z).filter((v) => v <= -1).length };
+}
+
+function stateOf(ev, b) {
+  if (!ev.checkin) return 'none';
+  if (ev.checkin.pain) return 'check';
+  if (!b) return 'learn';
+  if (ev.off >= 3) return 'rest';
+  if (ev.off === 2) return 'ease';
+  if (ev.off === 1 && (ev.z.fresh <= -2 || ev.z.sleep <= -2)) return 'ease';
+  return 'ready';
+}
+
+function reasons(ev) {
+  if (!ev.z) return [];
+  const pick = (key, low, high) => ev.z[key] <= -1 ? { key, text: low } : ev.z[key] >= 1 ? { key, text: high } : null;
+  return [pick('train', 'Heavier training', 'Lighter training'), pick('sleep', 'Less sleep', 'More sleep'), pick('fresh', 'More tired', 'Fresher')].filter(Boolean);
+}
+
+const hasWord = (z, low, mid, high) => (z <= -1 ? low : z >= 1 ? high : mid);
+
+function pattern(days, b) {
+  if (!b) return null;
+  const heavy = [];
+  for (let i = WEEK_START; i < TODAY; i++) if (dayLoad(days[i]) > 0 && days[i + 1].checkin) heavy.push(i);
+  if (heavy.length < 2) return null;
+  heavy.sort((x, y) => dayLoad(days[y]) - dayLoad(days[x]));
+  const after = mean(heavy.slice(0, 2).map((i) => days[i + 1].checkin.sleep));
+  return { after, usual: b.sleep.m, gap: b.sleep.m - after };
+}
+
+function seeded(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+const quarter = (v) => Math.round(v * 4) / 4;
+
+function history(seed) {
+  const r = seeded(seed);
+  const plan = [['Practice', 75, 6], ['Gym', 45, 5], ['Practice', 75, 6], null, ['Practice', 60, 5], ['Game', 80, 8], null];
+  const days = [];
+  for (let i = 0; i < WEEK_START; i++) {
+    const p = plan[i % 7];
+    const sessions = p ? [{ type: p[0], minutes: p[1] + Math.round((r() - 0.5) * 3) * 5, effort: clamp(p[2] + Math.round((r() - 0.5) * 1.6), 1, 10) }] : [];
+    days.push({ sessions, checkin: { sleep: quarter(8 + (r() - 0.5) * 1.3), fatigue: r() < 0.72 ? 2 : r() < 0.6 ? 3 : 1, sore: r() < 0.7 ? 2 : 1, pain: false } });
+  }
+  return days;
+}
+
+const S = (type, minutes, effort) => ({ type, minutes, effort });
+const D = (sleep, fatigue, sore, sessions) => ({ sessions, checkin: sleep == null ? null : { sleep, fatigue, sore, pain: false } });
+const empty = () => ({ sessions: [], checkin: null });
+
+const SCENARIOS = {
+  good: { label: 'Going well', short: 'Going well', note: 'No change needed. Praise only.', seed: 7, week: () => [
+    D(8.25, 2, 2, [S('Practice', 75, 6)]), D(8, 2, 2, [S('Gym', 45, 5)]), D(7.75, 2, 2, [S('Practice', 75, 6)]), empty(),
+    D(8.25, 2, 1, [S('Practice', 60, 5)]), D(8, 3, 2, [S('Game', 70, 6)]), D(8.25, 2, 2, [])] },
+  ease: { label: 'Ease it back', short: 'Ease back', note: 'Load is up and sleep is down. A small change helps.', seed: 11, week: () => [
+    D(8, 2, 2, [S('Practice', 75, 6)]), D(7.75, 2, 2, [S('Gym', 45, 6)]), D(7.5, 2, 2, [S('Practice', 90, 7)]), D(7.25, 3, 2, [S('Practice', 60, 6)]),
+    D(7, 3, 3, [S('Practice', 90, 7)]), D(6.75, 3, 3, [S('Game', 80, 8)]), D(6.75, 2, 2, [])] },
+  rest: { label: 'Recovery day', short: 'Recovery', note: 'Tournament week. Everything is pulling back.', seed: 3, week: () => [
+    D(7.5, 3, 3, [S('Practice', 90, 7)]), D(7.25, 3, 3, [S('Practice', 75, 7)]), D(7, 3, 3, [S('Gym', 60, 7)]), D(6.5, 4, 4, [S('Practice', 90, 8)]),
+    D(6.25, 4, 4, [S('Game', 70, 8), S('Game', 70, 9)]), D(6.5, 4, 4, [S('Game', 80, 9)]), D(5.75, 5, 4, [])] },
+  first: { label: 'First week', short: 'First week', note: 'No baseline yet, so no comparisons.', seed: 5, week: () => [
+    empty(), empty(), empty(), D(8, 2, 2, [S('Practice', 75, 6)]), D(7.5, 3, 2, [S('Gym', 45, 5)]), D(8.25, 2, 1, []), D(7.75, 2, 2, [S('Practice', 60, 6)])] },
+};
+
+function buildDays(key) {
+  const s = SCENARIOS[key];
+  const past = key === 'first' ? Array.from({ length: WEEK_START }, empty) : history(s.seed);
+  return past.concat(s.week());
+}
+</script>
+
+<script>
+/* ---------- Interface ---------- */
+const $ = (id) => document.getElementById(id);
+const CX = 159, CY = 120, UNIT = 90, AXES = [['train', 'Training load', 0, 1250, [250, 750, 1250]], ['sleep', 'Sleep (h)', 90, 10, [2, 6, 10]], ['fresh', 'Fatigue', 180, 5, [1, 3, 5]], ['sore', 'Soreness', 270, 5, [1, 3, 5]]];
+const SERIES = [['usual', 'Your usual'], ['week', 'This week'], ['today', 'Today']];
+const state = { scenario: 'good', tab: 'today', days: buildDays('good'), sel: TODAY, logDay: TODAY, logPane: 'checkin', draft: null, showSore: false, session: { type: 'Practice', minutes: 60, effort: 6 },
+  sheet: null, painTold: false, wearable: false, share: { parent: false, parentDetail: false, coach: false, pain: false }, remind: { on: true, time: '07:30', bed: false, bedTime: '21:30', log: false, sound: false }, sleepGoal: 8 };
+let shown = {}, raf = 0, toastTimer = 0;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const I = {
+  today: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>', minus: '<path d="M5 12h14"/>',
+  week: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>', chevron: '<path d="m9 18 6-6-6-6"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.7 1.300 1.500 1.500 2.500"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.870"/><path d="M16 3.130a4 4 0 0 1 0 7.750"/>',
+  shield: '<path d="M20 13c0 5-3.500 7.500-7.660 8.950a1 1 0 0 1-.67-.01C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.240-2.720a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.320a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  heart: '<path d="M19 14c1.490-1.460 3-3.210 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.760 0-3 .5-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.090 9a3 3 0 0 1 5.830 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  dumbbell: '<path d="M14.400 14.400 9.600 9.600"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.500 21.500-1.400-1.400"/><path d="M3.900 3.900 2.500 2.500"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+  sliders: '<path d="M4 7h10"/><path d="M4 17h6"/><path d="M18 7h2"/><path d="M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/>',
+  ring: '<circle cx="12" cy="12" r="9" stroke-dasharray="1.500 3.500"/>',
+  watch: '<circle cx="12" cy="12" r="6"/><path d="M12 10v2l1 1"/><path d="m16.130 7.660-.81-4.050a2 2 0 0 0-2-1.610h-2.680a2 2 0 0 0-1.950 1.570l-.78 4.060"/><path d="m7.880 16.360.8 4a2 2 0 0 0 2 1.610h2.720a2 2 0 0 0 2-1.610l.81-4.050"/>',
+  volume: '<path d="M11 4.700a.7.7 0 0 0-1.200-.5L6.400 7.600A1.400 1.400 0 0 1 5.400 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.400a1.400 1.400 0 0 1 1 .4l3.400 3.400a.7.7 0 0 0 1.200-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/>',
+};
+const ic = (name, size = 20, sw = 2) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="${sw}" aria-hidden="true">${I[name]}</svg>`;
+
+const STATE = {
+  ready: { label: 'Ready to train', icon: 'check' }, ease: { label: 'Ease it back', icon: 'sliders' }, rest: { label: 'Recovery day', icon: 'moon' },
+  check: { label: 'Check in first', icon: 'heart' }, learn: { label: 'Learning', icon: 'ring' }, none: { label: 'Not logged', icon: 'ring' },
+};
+
+const NOTES = {
+  today: { items: [['F4', 'Training load, sleep, fatigue and soreness together, each on its own scale'], ['F6', 'One suggestion and one nudge, with the reason in words'], ['F7', 'The gold area is this athlete’s own usual']], tip: 'Tap a number in the dark card, or the ? for how to read the chart.' },
+  log: { items: [['F1', 'Training load = minutes × CR10 effort'], ['F2', 'Sleep entry, or a wearable estimate from You'], ['F3', 'Fatigue check-in, soreness optional'], ['F9', 'Pick any recent day to add or correct it']], tip: 'Try 9 h sleep and fatigue 2, or answer yes to pain, then save. The pain question is a proposed addition.' },
+  week: { items: [['F5', '7-day trends on separate scales'], ['F4', 'Training and sleep compared in one pattern'], ['F7', 'Dashed lines mark the athlete’s usual']], tip: 'Grey days were not logged. They are never scored or counted against the athlete.' },
+  you: { items: [['F8', 'Notification settings and a sleep goal that shapes the nudges'], ['F9', 'Teen-controlled sharing, everything off by default'], ['F2', 'Optional wearable, simulated here']], tip: 'Switch on Sam to see what a parent receives. Nothing is sent in this prototype.' },
+};
+
+const dateOf = (i) => { const d = new Date(); d.setDate(d.getDate() - (TODAY - i)); return d; };
+const fmt = (i, o) => dateOf(i).toLocaleDateString('en-CA', o);
+const dow = (i) => fmt(i, { weekday: 'short' }).replace('.', '').slice(0, 3);
+const hours = (v) => { const h = Math.floor(v), m = Math.round((v - h) * 60); return m ? `${h} h ${m} min` : `${h} h`; };
+const h1 = (v) => `${v.toFixed(1)}\u00A0h`;
+const WEEK = [21, 22, 23, 24, 25, 26, 27];
+const clock12 = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')}`; };
+const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Morning' : h < 18 ? 'Afternoon' : 'Evening'; };
+
+const polar = (deg, r, cx = CX, cy = CY) => { const a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+// Each corner keeps the document's own measure and scale: daily load, hours, and the two 1 to 5 scores.
+const scores = (...vals) => vals.map((v, n) => clamp(v / AXES[n][3], 0.02, 1));
+const points = (vals, unit = UNIT, cx = CX, cy = CY) => vals.map((v, n) => polar(AXES[n][2], v * unit, cx, cy).map((c) => c.toFixed(1)).join(',')).join(' ');
+function usualSore(days) {
+  const vals = days.slice(0, WEEK_START).map((d) => d.checkin && d.checkin.sore).filter(Boolean);
+  return vals.length ? mean(vals) : null;
+}
+function radarSeries(days, b, ev) {
+  const out = {}, logged = WEEK.filter((i) => days[i].checkin), us = usualSore(days);
+  const weekSores = logged.map((i) => days[i].checkin.sore).filter(Boolean);
+  const fallback = us != null ? us : weekSores.length ? mean(weekSores) : 2;
+  if (b) out.usual = scores(b.load.m, b.sleep.m, b.fatigue.m, fallback);
+  const trained = WEEK.map((i) => dayLoad(days[i])).filter((v) => v > 0);
+  if (logged.length) out.week = scores(trained.length ? mean(trained) : 0, mean(logged.map((i) => days[i].checkin.sleep)), mean(logged.map((i) => days[i].checkin.fatigue)), weekSores.length ? mean(weekSores) : fallback);
+  if (ev.checkin) out.today = scores(ev.recent, ev.checkin.sleep, ev.checkin.fatigue, ev.checkin.sore || fallback);
+  return out;
+}
+function drawRadar(s) {
+  Object.entries(s).forEach(([k, vals]) => { const el = $(`area-${k}`); if (el) el.setAttribute('points', points(vals)); });
+  if (s.today) s.today.forEach((v, n) => { const el = $(`vertex-${n}`), [x, y] = polar(AXES[n][2], v * UNIT); if (el) { el.setAttribute('cx', x); el.setAttribute('cy', y); } });
+}
+function tween(target) {
+  cancelAnimationFrame(raf);
+  if (reduced()) { shown = target; drawRadar(shown); return; }
+  const from = shown, t0 = performance.now();
+  const step = (t) => {
+    const p = clamp((t - t0) / 560, 0, 1), e = 1 - (1 - p) ** 3;
+    shown = Object.fromEntries(Object.entries(target).map(([k, vals]) => [k, vals.map((v, n) => (from[k] ? from[k][n] + (v - from[k][n]) * e : v))]));
+    drawRadar(shown);
+    if (p < 1) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+
+function reasonLine(ev) {
+  const low = reasons(ev).filter((r) => ev.z[r.key] <= -1).map((r) => r.key);
+  const text = { train: 'Training is heavier', sleep: 'Sleep is lower', fresh: 'You feel more tired' };
+  if (low.length >= 3) return 'Training, sleep and fatigue have all moved away from your usual.';
+  if (low.length === 2) { const b = text[low[1]]; return `${text[low[0]]} and ${b.charAt(0).toLowerCase()}${b.slice(1)} than usual.`; }
+  if (low.length === 1) return `${text[low[0]]} than usual, but the rest looks fine.`;
+  return 'Everything is close to your usual.';
+}
+
+function verdictCopy(st, ev, b, days) {
+  const c = ev.checkin, lastNight = c ? h1(c.sleep) : '', usual = b ? h1(b.sleep.m) : '', g = state.sleepGoal, goal = h1(g), bed = clock12(state.remind.bedTime);
+  const remindCta = { label: `Remind me at ${bed} tonight`, done: `Bedtime reminder set for ${bed}`, icon: 'bell', a: 'remind' };
+  if (st === 'ready') {
+    const big = ev.z.train <= -1;
+    return { title: 'Ready to train', line: big ? 'A big training day, and you’re handling it well.' : reasonLine(ev),
+      nudgeTitle: 'Keep doing what you’re doing', nudge: c.sleep >= g ? `You slept ${lastNight} last night and reached your ${goal} goal. That’s helping.` : ev.z.sleep > -1 ? `You slept ${lastNight} last night, right around your usual ${usual}. Your goal is ${goal}, so an earlier night would get you there.` : `Fatigue is steady. An earlier night tonight would move you toward your ${goal} goal.`,
+      cta: { label: 'Log training', icon: 'plus', a: 'gotraining' } };
+  }
+  if (st === 'ease') {
+    const shortSleep = ev.z.sleep <= -1;
+    return { title: 'Ease it back today', line: reasonLine(ev),
+      nudgeTitle: 'Try the lighter version', nudge: `Cut 15 to 20 minutes or drop your effort a notch.${shortSleep ? ` An earlier night helps most: ${lastNight} last night, and your goal is ${goal}.` : ''}`,
+      cta: remindCta };
+  }
+  if (st === 'rest') {
+    return { title: 'Today could be a recovery day', line: reasonLine(ev),
+      nudgeTitle: 'Make today easy on purpose', nudge: `A walk, stretching or a light session all count. Tell your coach how you’re feeling, and aim for your ${goal} goal tonight.`,
+      cta: remindCta };
+  }
+  if (st === 'check') {
+    return { title: 'Check in before you train', line: 'You said something hurts. That comes first today.',
+      nudgeTitle: 'Pain is worth a conversation', nudge: 'Tell a parent, coach or physio what hurts and when it started. Your other numbers can wait.',
+      cta: { label: 'Review my check-in', icon: 'pencil', a: 'gocheckin' } };
+  }
+  if (st === 'learn') {
+    const n = days.filter((d) => d.checkin).length;
+    return { title: 'Getting to know you', line: `${n} of ${MIN_CHECKINS} check-ins. No comparisons until we know your usual.`, n,
+      nudgeTitle: 'Nice start', nudge: `${MIN_CHECKINS - n} more check-ins and your chart will compare you with yourself. For now, your sleep goal is ${goal}. Most teens need 8 to 10 hours.`,
+      cta: { label: 'Log training', icon: 'plus', a: 'gotraining' } };
+  }
+  return { title: 'Morning check-in', line: 'Takes about 20 seconds.', cta: { label: 'Start check-in', icon: 'pencil', a: 'gocheckin' } };
+}
+
+function weekBars(o) {
+  const H = o.h || 96, max = o.max;
+  const line = o.ref != null ? `<svg style="bottom:${(o.ref / max) * H - 1}px" viewBox="0 0 300 2" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="1" x2="300" y2="1" stroke="var(--ink-300)" stroke-width="1.500" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg>` : '';
+  const bars = o.vals.map((v, n) => {
+    const i = WEEK[n], on = i === o.sel;
+    const h = v == null ? 4 : v > 0 ? Math.max((v / max) * H, 6) : 0;
+    const bg = v == null ? 'var(--ink-200)' : on ? 'var(--ink-900)' : o.color;
+    return `<button class="wb-col" data-a="${o.action || 'day'}" data-i="${i}" aria-label="${fmt(i, { weekday: 'long' })}: ${v == null ? 'not logged' : o.fmt(v)}"><span class="wb-bar" style="height:${h}px;background:${bg}"></span></button>`;
+  }).join('');
+  const labs = o.labels === false ? '' : `<div class="wb-labs">${WEEK.map((i) => i === o.sel ? `<b>${dow(i)}</b>` : `<span>${dow(i)}</span>`).join('')}</div>`;
+  return `<div class="wb" style="height:${H}px"><div class="wb-bars">${bars}</div>${line}</div>${labs}`;
+}
+
+function renderToday() {
+  const days = state.days, b = baseline(days), ev = evalDay(days, TODAY, b), st = stateOf(ev, b), v = verdictCopy(st, ev, b, days), c = ev.checkin;
+  const word = (k, lo, mid, hi) => (ev.z ? hasWord(ev.z[k], lo, mid, hi) : null);
+  const us = usualSore(days), soreGap = c && c.sore && us != null ? c.sore - us : 0;
+  const w = { train: word('train', 'Heavier', 'Usual', 'Lighter') || (ev.recentToday ? 'So far today' : 'Yesterday'), sleep: word('sleep', 'Less', 'Usual', 'More') || 'Last night', fresh: word('fresh', 'More tired', 'Usual', 'Less tired') || 'This morning', sore: !(c && c.sore) ? 'Not logged' : us == null ? 'This morning' : soreGap >= 1 ? 'More sore' : soreGap <= -1 ? 'Less sore' : 'Usual' };
+  const off = (k) => (k === 'sore' ? (Math.abs(soreGap) >= 1 ? 'off' : '') : ev.z && Math.abs(ev.z[k]) >= 1 ? 'off' : '');
+  const label = ev.z ? `Training load ${w.train}. Sleep ${w.sleep}. Fatigue ${w.fresh}. Soreness ${w.sore}.` : 'Your recovery measures.';
+  const cta = v.cta, done = state.remind.bed && cta.a === 'remind';
+  const logged = WEEK.filter((i) => days[i].checkin);
+  const goalNights = logged.filter((i) => days[i].checkin.sleep >= state.sleepGoal).length;
+  const avgSleep = logged.length ? mean(logged.map((i) => days[i].checkin.sleep)) : 0;
+  const loads = WEEK.map((i) => isLogged(days[i]) ? dayLoad(days[i]) : null);
+  const maxLoad = Math.max(b ? b.load.m * 1.4 : 0, ...loads.filter((x) => x != null), 300) * 1.05;
+  const sleepMax = Math.max(...WEEK.map((i) => days[i].checkin ? days[i].checkin.sleep : 0), 9);
+  const radar = radarSeries(days, b, ev);
+  const scr = $('screen');
+  scr.dataset.state = st;
+  scr.innerHTML = `
+    <header class="head">
+      <div><p class="caption">${fmt(TODAY, { weekday: 'long', month: 'long', day: 'numeric' })}</p><h1 class="title1">${greeting()}, Alex</h1></div>
+      <button class="avatar" id="avatar" data-a="tab" data-t="you" aria-label="Open your profile">A</button>
+    </header>
+    <section class="hero" data-state="${st}">
+      <div class="hero-top">
+        <div><p class="eyebrow">Your read today</p><h2 class="hero-title">${v.title}</h2></div>
+        <button class="wellbtn" id="how" data-a="how" aria-label="How to read your chart">${ic('help', 18, 2)}</button>
+      </div>
+      <p class="caption" style="margin-top:-8px">${v.line}</p>
+      ${st === 'learn' ? `<div class="pbar" style="margin-top:-4px" aria-hidden="true">${Array.from({ length: MIN_CHECKINS }, (_, i) => `<i class="${i < v.n ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+      <div class="stage">
+        <svg viewBox="0 0 318 234" role="img" aria-label="Radar chart. ${label}">
+          ${[1, 2, 3, 4, 5].map((n) => `<circle class="rr" cx="${CX}" cy="${CY}" r="${n * 18}"/>`).join('')}
+          ${AXES.map(([, , deg]) => { const [x, y] = polar(deg, UNIT); return `<line class="rr" x1="${CX}" y1="${CY}" x2="${x}" y2="${y}"/>`; }).join('')}
+          ${SERIES.filter(([k]) => radar[k]).map(([k]) => `<polygon id="area-${k}" class="area ${k}" points="${points(shown[k] || radar[k])}"/>`).join('')}
+          ${radar.today ? AXES.map((_, n) => `<circle id="vertex-${n}" class="vertex" r="3.5"/>`).join('') : ''}
+          ${AXES.map(([, , deg, hi, ticks]) => ticks.map((t) => { const [x, y] = polar(deg, (t / hi) * UNIT), side = deg === 90 || deg === 270; return `<text class="tick" x="${side ? x : x + 5}" y="${side ? y + 12 : y + 3.5}" text-anchor="${side ? 'middle' : 'start'}">${t.toLocaleString('en-CA')}</text>`; }).join('')).join('')}
+          <text class="axis" x="${CX}" y="20" text-anchor="middle" data-a="cell" data-k="train">Training load</text>
+          <text class="axis" x="${CX + 97}" y="${CY + 5}" data-a="cell" data-k="sleep">Sleep (h)</text>
+          <text class="axis" x="${CX}" y="231" text-anchor="middle" data-a="cell" data-k="fresh">Fatigue</text>
+          <text class="axis" x="${CX - 97}" y="${CY + 5}" text-anchor="end" data-a="cell" data-k="sore">Soreness</text>
+        </svg>
+        <div class="legend" aria-hidden="true">${SERIES.slice().reverse().filter(([k]) => radar[k]).map(([k, name]) => `<span><i style="background:var(--p-${k === 'today' ? 'train' : k === 'week' ? 'sleep' : 'fresh'})"></i>${name}</span>`).join('')}</div>
+      </div>
+      ${c ? `<div class="strip3 four">
+        <button class="cell" id="cell-train" data-a="cell" data-k="train"><span class="lab">${ev.recentToday ? 'Load today' : 'Load yesterday'}</span><span class="num-m">${ev.recent.toLocaleString('en-CA')}</span><span class="word ${off('train')}">${w.train}</span></button>
+        <button class="cell" id="cell-sleep" data-a="cell" data-k="sleep"><span class="lab">Sleep</span><span class="num-m">${c.sleep.toFixed(1)}<span class="unit"> h</span></span><span class="word ${off('sleep')}">${w.sleep}</span></button>
+        <button class="cell" id="cell-fresh" data-a="cell" data-k="fresh"><span class="lab">Fatigue</span><span class="num-m">${c.fatigue}<span class="unit">/5</span></span><span class="word ${off('fresh')}">${w.fresh}</span></button>
+        <button class="cell" id="cell-sore" data-a="cell" data-k="sore"><span class="lab">Soreness</span><span class="num-m">${c.sore || '–'}<span class="unit">${c.sore ? '/5' : ''}</span></span><span class="word ${off('sore')}">${w.sore}</span></button>
+      </div>` : ''}
+      <button class="herobtn" id="hero-cta" data-a="${cta.a}" ${done ? 'disabled' : ''}>${ic(done ? 'check' : cta.icon, 18, 2.4)}${done ? cta.done : cta.label}</button>
+    </section>
+    ${v.nudge ? `<section class="group padded"><div class="nudge"><span class="iconwell big">${ic('bulb', 20, 1.8)}</span><div><h3 class="label">${v.nudgeTitle}</h3><p class="caption" style="margin-top:3px">${v.nudge}</p></div></div>${st === 'check' ? `<button class="btn ghost" id="tell-sam" data-a="tellsam" style="margin-top:12px;min-height:44px" ${painTold() ? 'disabled' : ''}>${ic(painTold() ? 'check' : 'users', 16, 2.2)}${painTold() ? 'Sam knows about this' : 'Let Sam know'}</button>` : ''}</section>` : ''}
+    <div class="tiles">
+      <div class="tile"><p class="eyebrow">Check-ins</p><div class="weekdots" aria-hidden="true">${WEEK.map((i) => `<i class="${days[i].checkin ? 'on' : ''}">${days[i].checkin ? ic('check', 10, 3.6) : ''}</i>`).join('')}</div><p class="num-m">${logged.length} of 7</p><p class="caption">Skipped days never count against you</p></div>
+      <div class="tile"><p class="eyebrow">Sleep average</p><div class="minibars" aria-hidden="true">${WEEK.map((i) => days[i].checkin ? `<i style="height:${(days[i].checkin.sleep / sleepMax) * 100}%"></i>` : '<i class="none" style="height:3px"></i>').join('')}</div><p class="num-m">${avgSleep ? avgSleep.toFixed(1) : '–'}<span class="unit"> h a night</span></p><p class="caption">${goalNights ? `${goalNights} of ${logged.length} nights reached your ${h1(state.sleepGoal)} goal` : `Your goal is ${h1(state.sleepGoal)} a night`}</p></div>
+    </div>
+    <section class="group padded">
+      <div class="spread"><p class="eyebrow">Training this week</p><button class="linkbtn" id="see-week" data-a="tab" data-t="week">See week</button></div>
+      ${weekBars({ vals: loads, max: maxLoad, ref: b ? b.load.m : null, color: 'var(--c-train)', sel: TODAY, fmt: (x) => `load ${x}`, action: 'gotoday', h: 96 })}
+      ${b ? '<p class="caption" style="margin-top:10px;text-align:center">Dashed line is your usual training day</p>' : ''}
+    </section>
+    <section class="group">
+      <button class="row" id="row-checkin" data-a="gocheckin"><span class="iconwell">${ic('moon', 18, 1.75)}</span><span class="row-main"><span class="label" style="display:block">Morning check-in</span><span class="caption" style="display:block">${c ? `Saved · ${h1(c.sleep)} sleep${state.wearable ? ' from wearable' : ''}` : 'Takes about 20 seconds'}</span></span>${c ? `<span class="done">${ic('check', 14, 3)}</span>` : `<span class="chev">${ic('chevron', 18, 1.75)}</span>`}</button>
+      <button class="row" id="row-share" data-a="tab" data-t="you"><span class="iconwell">${ic('users', 18, 1.75)}</span><span class="row-main"><span class="label" style="display:block">Who can see your data</span><span class="caption" style="display:block">${shareLine()}</span></span><span class="chev">${ic('chevron', 18, 1.75)}</span></button>
+    </section>
+    <p class="caption" style="padding:4px 8px 0;text-align:center">A suggestion, not medical advice. How you feel and your coach’s plan come first.</p>`;
+  drawRadar(Object.keys(shown).length ? shown : radar);
+  tween(radar);
+}
+
+const rangePct = (v, lo, hi) => `${((v - lo) / (hi - lo)) * 100}%`;
+function loadDraft() {
+  const c = state.days[state.logDay].checkin;
+  state.draft = c ? { ...c } : { sleep: 8, fatigue: 2, sore: null, pain: false };
+  state.showSore = !!(c && c.sore);
+}
+const pickList = (name, sel, labels) => `<div class="opts" role="group">${[1, 2, 3, 4, 5].map((v) => `<button class="opt" id="${name}-${v}" data-a="${name}" data-v="${v}" aria-pressed="${v === sel}"><b>${v}</b>${labels[v]}</button>`).join('')}</div>`;
+
+function renderLog() {
+  if (!state.draft) loadDraft();
+  const dr = state.draft, day = state.days[state.logDay], s = state.session, b = baseline(state.days), isToday = state.logDay === TODAY;
+  const title = isToday ? 'today' : fmt(state.logDay, { weekday: 'long' });
+  const pane = state.logPane === 'checkin' ? `
+    <section class="group padded fieldcard">
+      <div class="spread"><div><p class="eyebrow">Sleep</p><p class="num-l" id="sleep-out" style="margin-top:4px">${hours(dr.sleep).replace(' min', ' m')}</p></div>
+        <div class="stepper"><button id="sleep-down" data-a="sleepstep" data-v="-0.25" aria-label="15 minutes less">${ic('minus', 18, 2.2)}</button><button id="sleep-up" data-a="sleepstep" data-v="0.25" aria-label="15 minutes more">${ic('plus', 18, 2.2)}</button></div></div>
+      <div><label class="caption" for="sleep" style="position:absolute;left:-9999px">Hours of sleep</label><input type="range" id="sleep" min="3" max="12" step="0.25" value="${dr.sleep}" style="--p:${rangePct(dr.sleep, 3, 12)}"></div>
+      ${state.wearable ? `<p class="caption" id="wearable-note" style="margin-top:-10px;display:flex;gap:6px;align-items:center;color:var(--brand-text)">${ic('watch', 15, 2)}Estimated by your wearable. Change it if it looks wrong.</p>` : ''}
+      <p class="caption" style="margin-top:${state.wearable ? '-6px' : '-10px'}">Your goal is ${h1(state.sleepGoal)}.${b ? ` Your usual is ${h1(b.sleep.m)}.` : ''} Most teens need 8 to 10 hours.</p>
+    </section>
+    <section class="group padded fieldcard">
+      <p class="eyebrow">How tired do you feel?</p>${pickList('fatigue', dr.fatigue, FATIGUE)}
+      ${state.showSore ? `<p class="eyebrow">Muscle soreness</p>${pickList('sore', dr.sore, SORE)}` : `<button class="linkbtn" id="show-sore" data-a="showsore" style="align-self:flex-start">+ Add muscle soreness</button>`}
+    </section>
+    <section class="group padded fieldcard">
+      <p class="label">Any pain that changes how you move?</p>
+      <div class="seg" role="group"><button id="pain-no" data-a="pain" data-v="0" aria-pressed="${!dr.pain}">No</button><button id="pain-yes" data-a="pain" data-v="1" aria-pressed="${dr.pain}">Yes</button></div>
+    </section>
+    <button class="btn" id="save-checkin" data-a="save">Save check-in</button>` : `
+    <section class="hero" data-state="none">
+      <div class="spread"><div><p class="eyebrow">This session</p><p class="num-l" id="calc-total" style="margin-top:4px">${s.minutes * s.effort}</p><p class="caption" id="calc">${s.minutes} min × effort ${s.effort}</p></div><span class="wellbtn" style="width:52px;height:52px;color:var(--brand)">${ic('dumbbell', 24, 1.8)}</span></div>
+    </section>
+    <section class="group padded fieldcard">
+      <div class="opts chips" role="group">${['Practice', 'Game', 'Gym', 'Other'].map((t) => `<button class="opt" id="type-${t}" data-a="type" data-v="${t}" aria-pressed="${s.type === t}">${t}</button>`).join('')}</div>
+      <div class="spread"><label class="eyebrow" for="minutes">How long?</label><span class="label" id="minutes-out">${s.minutes} min</span></div>
+      <input type="range" id="minutes" min="10" max="180" step="5" value="${s.minutes}" style="margin-top:-8px;--p:${rangePct(s.minutes, 10, 180)}">
+      <div class="spread"><span class="eyebrow">How hard was it?</span><span class="label" id="effort-word">${CR10[s.effort]}</span></div>
+      <div class="opts cr" role="group">${Array.from({ length: 11 }, (_, v) => `<button class="opt" id="effort-${v}" data-a="effort" data-v="${v}" aria-pressed="${v === s.effort}" aria-label="${v}, ${CR10[v]}">${v}</button>`).join('')}</div>
+      <div class="ends"><span>0 Rest</span><span>CR10 scale</span><span>10 Maximal</span></div>
+    </section>
+    <button class="btn" id="add-session" data-a="add">Add session</button>
+    ${day.sessions.length ? `<p class="eyebrow section">Logged ${title}</p><section class="group">${day.sessions.map((x, n) => `<div class="row"><span class="iconwell">${ic('dumbbell', 18, 1.75)}</span><span class="row-main"><span class="label" style="display:block">${x.type}</span><span class="caption" style="display:block">${x.minutes} min · effort ${x.effort}</span></span><span class="num-m" style="font-size:18px">${sessionLoad(x)}</span><button class="closewell" id="del-${n}" data-a="del" data-n="${n}" aria-label="Remove ${x.type}">${ic('x', 15, 2.2)}</button></div>`).join('')}</section>` : ''}`;
+  const scr = $('screen');
+  scr.dataset.state = 'none';
+  scr.innerHTML = `
+    <header class="head"><div><p class="caption">${isToday ? 'Takes about 20 seconds' : fmt(state.logDay, { weekday: 'long', month: 'long', day: 'numeric' })}</p><h1 class="title1">Log</h1></div></header>
+    <div class="dayrow" role="group" aria-label="Choose a day">${WEEK.map((i) => `<button class="daypick ${isLogged(state.days[i]) ? '' : 'empty'}" id="logday-${i}" data-a="logday" data-i="${i}" aria-pressed="${i === state.logDay}" aria-label="${fmt(i, { weekday: 'long' })}${isLogged(state.days[i]) ? '' : ', not logged'}">${dow(i)}<b>${dateOf(i).getDate()}</b></button>`).join('')}</div>
+    ${!isToday && !isLogged(day) ? `<section class="group padded"><div class="nudge"><span class="iconwell big">${ic('pencil', 19, 1.8)}</span><div><h3 class="label">Nothing logged for ${title}</h3><p class="caption" style="margin-top:3px">That’s fine. Add it if you remember.</p></div></div></section>` : ''}
+    <div class="seg" role="group"><button id="pane-checkin" data-a="pane" data-v="checkin" aria-pressed="${state.logPane === 'checkin'}">Check-in</button><button id="pane-training" data-a="pane" data-v="training" aria-pressed="${state.logPane === 'training'}">Training</button></div>
+    ${pane}`;
+}
+
+function miniShape(ev, b, days) {
+  const c = ev.checkin, us = usualSore(days), base = us != null ? us : 2;
+  const usual = b ? points(scores(b.load.m, b.sleep.m, b.fatigue.m, base), 52, 60, 60) : '';
+  const day = c ? points(scores(ev.recent, c.sleep, c.fatigue, c.sore || base), 52, 60, 60) : '';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rr" cx="60" cy="60" r="52"/><circle class="rr" cx="60" cy="60" r="26"/>${usual ? `<polygon class="area usual" points="${usual}"/>` : ''}${day ? `<polygon class="area today" points="${day}"/>` : ''}</svg>`;
+}
+
+function renderWeek() {
+  const days = state.days, b = baseline(days), evs = WEEK.map((i) => evalDay(days, i, b));
+  const logged = WEEK.filter((i) => isLogged(days[i])).length;
+  const sel = evalDay(days, state.sel, b), selSt = stateOf(sel, b), selDay = days[state.sel], pat = pattern(days, b);
+  const loads = WEEK.map((i) => isLogged(days[i]) ? dayLoad(days[i]) : null);
+  const selIdx = state.sel - WEEK_START, usualDay = b ? b.load.m : null;
+  const maxLoad = Math.max(usualDay ? usualDay * 1.4 : 0, ...loads.filter((x) => x != null), 300) * 1.05;
+  const sleeps = WEEK.map((i) => days[i].checkin ? days[i].checkin.sleep : null), fats = WEEK.map((i) => days[i].checkin ? days[i].checkin.fatigue : null);
+  const chart = (dot, title, value, opts) => `<div class="chart"><div class="spread"><span class="series">${title}</span><span class="chartvalue">${value}</span></div>${weekBars({ sel: state.sel, h: 64, ...opts })}</div>`;
+  const summary = selDay.checkin ? `${h1(selDay.checkin.sleep)} sleep · fatigue ${selDay.checkin.fatigue} of 5 · load ${dayLoad(selDay)}` : isLogged(selDay) ? `Load ${dayLoad(selDay)}. No check-in this day.` : 'Nothing logged, and that’s fine.';
+  const scr = $('screen');
+  scr.dataset.state = 'none';
+  scr.innerHTML = `
+    <header class="head"><div><p class="caption">${logged} of 7 days logged</p><h1 class="title1">This week</h1></div></header>
+    <section class="hero" data-state="${selSt}">
+      <p class="eyebrow">Your week, day by day</p>
+      <div class="minis" role="group" aria-label="Choose a day">${WEEK.map((i, n) => `<button class="mini" id="mini-${i}" data-a="day" data-i="${i}" aria-pressed="${i === state.sel}" aria-label="${fmt(i, { weekday: 'long' })}, ${STATE[stateOf(evs[n], b)].label}">${miniShape(evs[n], b, days)}<span>${dow(i).charAt(0)}</span></button>`).join('')}</div>
+      <div class="herorow">
+        <div class="spread"><h2 class="label">${fmt(state.sel, { weekday: 'long', month: 'short', day: 'numeric' })}</h2><span class="pill">${ic(STATE[selSt].icon, 13, 2.6)}${STATE[selSt].label}</span></div>
+        <p class="caption" style="margin-top:-4px">${summary}</p>
+        <button class="btn onhero" id="edit-day" data-a="editday">${ic(isLogged(selDay) ? 'pencil' : 'plus', 16, 2.2)}${isLogged(selDay) ? 'Fix this day' : 'Add this day'}</button>
+      </div>
+    </section>
+    ${pat ? `<section class="group padded"><div class="nudge"><span class="iconwell big">${ic('bulb', 20, 1.8)}</span><div><h3 class="label">Training and sleep</h3><p class="caption" style="margin-top:3px">${pat.gap >= 0.4 ? `After your two biggest days you slept ${h1(pat.after)}. Your usual is ${h1(pat.usual)}.` : `Your sleep held up after your two biggest days: ${h1(pat.after)}, close to your usual ${h1(pat.usual)}.`}</p></div></div></section>` : ''}
+    <section class="group padded">
+      ${chart('train', 'Training load', loads[selIdx] == null ? 'Not logged' : loads[selIdx], { color: 'var(--c-train)', vals: loads, max: maxLoad, ref: usualDay, labels: false, fmt: (v) => `load ${v}` })}
+      ${chart('sleep', 'Sleep', sleeps[selIdx] == null ? 'Not logged' : h1(sleeps[selIdx]), { color: 'var(--c-train)', vals: sleeps, max: 10.5, ref: b ? b.sleep.m : null, labels: false, fmt: (v) => h1(v) })}
+      ${chart('fresh', 'Fatigue', fats[selIdx] == null ? 'Not logged' : `${fats[selIdx]} of 5`, { color: 'var(--c-train)', vals: fats, max: 5.2, ref: b ? b.fatigue.m : null, fmt: (v) => `${v} of 5` })}
+      <p class="caption" style="margin-top:12px;text-align:center">${b ? 'Dashed lines show your usual. Tap a bar to see that day.' : 'Your usual appears after seven check-ins.'}</p>
+    </section>
+    <section class="group padded"><details><summary>See the numbers<span class="chev">${ic('chevron', 18, 1.75)}</span></summary>
+      <table class="numbers"><thead><tr><th scope="col">Day</th><th scope="col">Load</th><th scope="col">Sleep</th><th scope="col">Fatigue</th></tr></thead><tbody>
+      ${WEEK.map((i, n) => `<tr><td>${dow(i)}</td><td>${loads[n] == null ? '–' : loads[n]}</td><td>${sleeps[n] == null ? '–' : h1(sleeps[n])}</td><td>${fats[n] == null ? '–' : fats[n]}</td></tr>`).join('')}
+      </tbody></table></details></section>`;
+}
+
+function weekSummary() {
+  const days = state.days, b = baseline(days), ci = WEEK.map((i) => days[i].checkin).filter(Boolean);
+  const logged = WEEK.filter((i) => isLogged(days[i])).length;
+  const weekLoad = WEEK.reduce((s, i) => s + dayLoad(days[i]), 0), minutes = WEEK.reduce((s, i) => s + days[i].sessions.reduce((m, x) => m + x.minutes, 0), 0);
+  const sleep = ci.length ? mean(ci.map((c) => c.sleep)) : 0;
+  const st = stateOf(evalDay(days, TODAY, b), b);
+  const usualWeek = b ? b.weekLoad : null;
+  const trainWord = !b ? 'still learning the usual' : weekLoad > usualWeek * 1.15 ? 'heavier than usual' : weekLoad < usualWeek * 0.85 ? 'lighter than usual' : 'about usual';
+  const sleepWord = !b ? `${h1(sleep)} a night` : sleep < b.sleep.m - 0.4 ? 'a bit under usual' : 'about usual';
+  const help = { ready: 'Keep doing what you’re doing. Things look steady.', ease: 'A quieter evening and an earlier bedtime would help this week.', rest: 'Ask how they’re feeling. A calm day and an early night would help.', check: 'Encouragement helps most right now.', learn: 'Alex is getting started. Encouragement helps most right now.', none: 'Encouragement helps most right now.' }[st];
+  const sores = ci.filter((c) => c.sore);
+  const painLine = st === 'check' && painTold();
+  return { logged, trainWord, sleepWord, minutes, painLine, help: painLine ? 'Ask what hurts and when it started, and consider seeing a physio.' : help, fatigue: ci.length ? mean(ci.map((c) => c.fatigue)) : 0, sore: sores.length ? mean(sores.map((c) => c.sore)) : 0 };
+}
+const painTold = () => state.share.pain || state.painTold;
+const shareLine = () => { const s = state.share; return s.parent && s.coach ? 'Sam and Coach Rivera can see a summary' : s.parent ? 'Sam gets a weekly summary' : s.coach ? 'Coach Rivera sees training minutes' : 'Nothing is shared'; };
+const swtch = (id, on, label) => `<button class="switch" id="${id}" role="switch" aria-checked="${on}" aria-label="${label}" data-a="toggle" data-k="${id}"></button>`;
+const timeSelect = (id, label, times, value, suffix) => `<select id="${id}" aria-label="${label}">${times.map((t) => `<option value="${t}" ${t === value ? 'selected' : ''}>${clock12(t)} ${suffix}</option>`).join('')}</select>`;
+const rowT = (icon, title, sub, trailing) => `<div class="row"><span class="iconwell">${ic(icon, 18, 1.75)}</span><span class="row-main"><span class="label" style="display:block">${title}</span><span class="caption" style="display:block">${sub}</span></span>${trailing}</div>`;
+
+function renderYou() {
+  const s = state.share, w = weekSummary();
+  const scr = $('screen');
+  scr.dataset.state = 'none';
+  scr.innerHTML = `
+    <header class="head"><div><p class="caption">Profile and privacy</p><h1 class="title1">You</h1></div></header>
+    <section class="hero">
+      <div class="profile"><span class="avatar">A</span><div><h2 class="title2">Alex</h2><p class="caption">15 · Club soccer · Midfielder</p></div></div>
+      <div class="strip3">
+        <div class="cell"><span class="lab">Logged</span><span class="num-m">${w.logged}<span class="unit"> of 7</span></span></div>
+        <div class="cell"><span class="lab">Training</span><span class="num-m">${(w.minutes / 60).toFixed(1)}<span class="unit"> h</span></span></div>
+        <div class="cell"><span class="lab">Sleep goal</span><span class="num-m">${state.sleepGoal.toFixed(1)}<span class="unit"> h</span></span></div>
+      </div>
+    </section>
+    <p class="eyebrow section">Who can see what</p>
+    <section class="group">
+      ${rowT('users', 'Sam (parent)', 'Weekly summary', swtch('parent', s.parent, 'Share weekly summary with Sam'))}
+      ${s.parent ? rowT('zap', 'Add fatigue and soreness', 'Private unless you turn this on', swtch('parentDetail', s.parentDetail, 'Share fatigue and soreness with Sam')) : ''}
+      ${rowT('heart', 'Tell Sam about pain', 'Only on days you report pain', swtch('pain', s.pain, 'Tell Sam when you report pain'))}
+      ${rowT('shield', 'Coach Rivera', 'Weekly training minutes only', swtch('coach', s.coach, 'Share training minutes with Coach Rivera'))}
+    </section>
+    <p class="caption section" style="padding-top:0">Nothing is shared unless you switch it on.</p>
+    ${s.parent || w.painLine ? `<p class="eyebrow section">What Sam sees</p>
+    <section class="group padded"><div class="quote">
+      ${s.parent ? `<p class="label">Alex logged ${w.logged} of 7 days.</p>
+      <p class="caption">Training: ${w.trainWord}. Sleep: ${w.sleepWord}.${s.parentDetail ? ` Average fatigue ${w.fatigue.toFixed(1)} of 5${w.sore ? `, soreness ${w.sore.toFixed(1)} of 5` : ''}.` : ''}</p>` : ''}
+      ${w.painLine ? '<p class="label">Alex reported some pain today.</p>' : ''}
+      <p class="caption" style="color:var(--ink-900)"><b>How you can help:</b> ${w.help}</p></div></section>` : ''}
+    ${s.coach ? `<p class="eyebrow section">What Coach Rivera sees</p><section class="group padded"><p class="label">${w.minutes} training minutes this week</p></section>` : ''}
+    <p class="eyebrow section">Notifications</p>
+    <section class="group">
+      ${rowT('bell', 'Morning check-in', 'Optional. Skipping is always fine.', swtch('remind', state.remind.on, 'Morning check-in reminder'))}
+      ${state.remind.on ? rowT('clock', 'Check-in time', 'Sent once a day', timeSelect('remind-time', 'Check-in time', ['07:00', '07:30', '08:00', '08:30'], state.remind.time, 'am')) : ''}
+      ${rowT('moon', 'Bedtime reminder', 'Helps you reach your sleep goal', swtch('bed', state.remind.bed, 'Bedtime reminder'))}
+      ${state.remind.bed ? rowT('clock', 'Bedtime reminder time', 'Sent once a night', timeSelect('bed-time', 'Bedtime reminder time', ['20:30', '21:00', '21:30', '22:00'], state.remind.bedTime, 'pm')) : ''}
+      ${rowT('dumbbell', 'Log training', 'A nudge after a session', swtch('logrem', state.remind.log, 'Log training reminder'))}
+      ${rowT('volume', 'Notification sound', 'Silent unless you turn this on', swtch('sound', state.remind.sound, 'Notification sound'))}
+    </section>
+    <p class="eyebrow section">Your goal</p>
+    <section class="group">
+      ${rowT('target', `Sleep goal: ${h1(state.sleepGoal)}`, 'Most teens need 8 to 10 hours', `<span class="stepper"><button id="goal-down" data-a="goal" data-v="-0.25" aria-label="Less sleep" style="width:34px;height:34px">${ic('minus', 15, 2.2)}</button><button id="goal-up" data-a="goal" data-v="0.25" aria-label="More sleep" style="width:34px;height:34px">${ic('plus', 15, 2.2)}</button></span>`)}
+    </section>
+    <p class="eyebrow section">Connected devices</p>
+    <section class="group">
+      ${rowT('watch', 'Sleep from a wearable', 'Fills in your sleep estimate. You can still change it.', swtch('wearable', state.wearable, 'Use a wearable for sleep'))}
+    </section>
+    <p class="eyebrow section">Your data</p>
+    <section class="group"><button class="row" id="review" data-a="gocheckin"><span class="iconwell">${ic('pencil', 18, 1.75)}</span><span class="row-main"><span class="label" style="display:block">Review my entries</span><span class="caption" style="display:block">Correct anything from the last week</span></span><span class="chev">${ic('chevron', 18, 1.75)}</span></button></section>
+    <div class="demo-only"><p class="eyebrow section" style="padding-bottom:10px">Demo scenario</p><div class="seg" role="group">${Object.entries(SCENARIOS).map(([k, x]) => `<button id="mob-${k}" data-a="scenario" data-k="${k}" aria-pressed="${state.scenario === k}">${x.short}</button>`).join('')}</div></div>`;
+}
+
+function renderChrome() {
+  $('tabs').innerHTML = [['today', 'Today', 'today'], ['log', 'Log', 'plus'], ['week', 'Week', 'week'], ['you', 'You', 'user']].map(([k, t, icon]) => `<button class="tab" id="tab-${k}" data-a="tab" data-t="${k}" ${state.tab === k ? 'aria-current="page"' : ''}><span class="tabpill">${ic(icon, 22, state.tab === k ? 2 : 1.75)}</span>${t}</button>`).join('');
+  $('scenarios').innerHTML = Object.entries(SCENARIOS).map(([k, s]) => `<button class="scn" id="scn-${k}" data-a="scenario" data-k="${k}" aria-pressed="${state.scenario === k}"><span class="label">${s.label}</span><span class="caption">${s.note}</span></button>`).join('');
+  const n = NOTES[state.tab];
+  $('notes').innerHTML = `<p class="eyebrow">On this screen</p><ul class="flist">${n.items.map(([f, t]) => `<li><b>${f}</b><span>${t}</span></li>`).join('')}</ul><p class="caption">${n.tip}</p>`;
+}
+
+const sheetFrame = (title, body) => `<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="${title}"><span class="grabber"></span><div class="spread"><h2 class="title2">${title}</h2><button class="closewell" id="close-sheet" data-a="close" aria-label="Close">${ic('x', 17, 2.2)}</button></div>${body}</div></div>`;
+
+function renderSheet() {
+  if (!state.sheet) { $('overlay').innerHTML = ''; return; }
+  const k = state.sheet;
+  if (k === 'how') {
+    $('overlay').innerHTML = sheetFrame('How to read your chart', `
+      <div class="how"><span class="iconwell big">${ic('week', 20, 1.9)}</span><div><p class="label">Each corner has its own scale</p><p class="caption">Training load is minutes × effort. Sleep is hours. Fatigue and soreness are your 1 to 5 scores. Further out means more of that measure.</p></div></div>
+      <div class="how"><span class="iconwell big">${ic('target', 20, 1.9)}</span><div><p class="label">Gold is your usual</p><p class="caption">It comes from your own last three weeks, so one rough week won’t change it. Violet is this week and aqua is today.</p></div></div>
+      <div class="how"><span class="iconwell big">${ic('zap', 20, 1.9)}</span><div><p class="label">Compare the shapes</p><p class="caption">A hard stretch pulls in at Sleep and stretches toward Training load, Fatigue and Soreness.</p></div></div>`);
+    $('close-sheet').focus();
+    return;
+  }
+  const days = state.days, b = baseline(days), ev = evalDay(days, TODAY, b), c = ev.checkin;
+  const defs = {
+    sore: { title: 'Muscle soreness', now: c.sore || 3, nowText: c.sore ? `${c.sore}` : '–', sub: c.sore ? `of 5, ${SORE[c.sore].toLowerCase()}` : 'not logged today', stat: null, unit: (v) => v, lo: 1, hi: 5, color: 'var(--c-train)',
+      why: 'Muscle soreness is optional. It shows on your chart, but it doesn’t change today’s suggestion.' },
+    train: { title: 'Training load', now: ev.recent, nowText: `${ev.recent.toLocaleString('en-CA')}`, sub: ev.recentToday ? 'so far today' : 'yesterday', stat: b && b.load, unit: (v) => Math.round(v).toLocaleString('en-CA'), lo: 0, hi: b ? Math.max(b.load.m * 2, ev.recent * 1.1) : 1250, color: 'var(--c-train)',
+      why: 'Each session counts as minutes × how hard it felt. Busy stretches are normal. They just need more recovery after.' },
+    sleep: { title: 'Sleep', now: c.sleep, nowText: c.sleep.toFixed(1), sub: 'hours last night', stat: b && b.sleep, unit: h1, lo: 4, hi: 11, color: 'var(--c-train)',
+      why: 'Most teens need 8 to 10 hours. Treat that as a guide. Your own usual matters more here.' },
+    fresh: { title: 'Fatigue', now: c.fatigue, nowText: `${c.fatigue}`, sub: `of 5, ${FATIGUE[c.fatigue].toLowerCase()}`, stat: b && b.fatigue, unit: (v) => `${v.toFixed(1)} of 5`, lo: 1, hi: 5, color: 'var(--c-train)',
+      why: 'How you feel adds something a tracker can’t measure. Your own usual is the best comparison.' },
+  };
+  const d = defs[k], pct = (v) => clamp((v - d.lo) / (d.hi - d.lo), 0, 1) * 100;
+  const low = d.stat ? Math.max(d.lo, d.stat.m - d.stat.s) : 0, high = d.stat ? d.stat.m + d.stat.s : 0;
+  $('overlay').innerHTML = sheetFrame(d.title, `
+    <p class="num-l">${d.nowText}<span class="unit"> ${d.sub}</span></p>
+    ${d.stat ? `<div class="gauge" aria-hidden="true"><div class="track"></div><div class="band" style="left:${pct(low)}%;width:${pct(high) - pct(low)}%"></div><div class="now" style="left:${pct(d.now)}%;background:${d.color}"></div></div>
+    <p class="caption">The dashed zone is your usual: ${d.unit(low)} to ${d.unit(high)}.</p>` : `<p class="caption">${k === 'sore' ? 'Soreness is shown for context.' : `Your usual range appears after ${MIN_CHECKINS} check-ins.`}</p>`}
+    <p class="caption" style="color:var(--ink-700)">${d.why}</p>`);
+  $('close-sheet').focus();
+}
+
+function render(keepScroll) {
+  const sc = $('screen'), top = sc.scrollTop, focus = document.activeElement && document.activeElement.id;
+  renderChrome();
+  ({ today: renderToday, log: renderLog, week: renderWeek, you: renderYou })[state.tab]();
+  sc.classList.toggle('enter', !keepScroll);
+  sc.scrollTop = keepScroll ? top : 0;
+  if (focus && $(focus) && focus !== 'screen') $(focus).focus({ preventScroll: true });
+  renderSheet();
+}
+
+function toast(text) {
+  clearTimeout(toastTimer);
+  $('toast').innerHTML = `<div class="toast">${ic('check', 15, 3)}${text}</div>`;
+  toastTimer = setTimeout(() => { $('toast').innerHTML = ''; }, 2200);
+}
+function openLog(pane) { state.tab = 'log'; state.logDay = TODAY; state.logPane = pane; state.draft = null; render(); }
+
+const ACTIONS = {
+  tab(el) { state.tab = el.dataset.t; if (state.tab === 'log') { state.logDay = TODAY; state.draft = null; } render(); },
+  gotraining() { openLog('training'); },
+  gocheckin() { openLog('checkin'); },
+  gotoday(el) { state.sel = +el.dataset.i; state.tab = 'week'; render(); },
+  how() { state.sheet = 'how'; renderSheet(); },
+  scenario(el) {
+    Object.assign(state, { scenario: el.dataset.k, days: buildDays(el.dataset.k), sel: TODAY, logDay: TODAY, draft: null, painTold: false, sheet: null });
+    clearTimeout(toastTimer);
+    $('toast').innerHTML = '';
+    render(true);
+  },
+  cell(el) { state.sheet = el.dataset.k; renderSheet(); },
+  close(el, e) { if (e.target.closest('.sheet') && el.classList.contains('veil')) return; state.sheet = null; renderSheet(); },
+  remind() { state.remind.bed = true; toast('Bedtime reminder on'); render(true); },
+  tellsam() { state.painTold = true; toast('Sam has been told'); render(true); },
+  logday(el) { state.logDay = +el.dataset.i; state.draft = null; render(true); },
+  pane(el) { state.logPane = el.dataset.v; render(true); },
+  fatigue(el) { state.draft.fatigue = +el.dataset.v; render(true); },
+  sore(el) { state.draft.sore = +el.dataset.v; render(true); },
+  pain(el) { state.draft.pain = el.dataset.v === '1'; render(true); },
+  showsore() { state.showSore = true; state.draft.sore = state.draft.sore || 2; render(true); },
+  sleepstep(el) { state.draft.sleep = clamp(state.draft.sleep + +el.dataset.v, 3, 12); render(true); },
+  save() {
+    state.days[state.logDay].checkin = { ...state.draft };
+    if (!state.draft.pain) state.painTold = false;
+    const today = state.logDay === TODAY;
+    toast(today ? 'Check-in saved' : `Saved ${dow(state.logDay)}`);
+    state.draft = null;
+    if (today) state.tab = 'today';
+    render(!today);
+  },
+  type(el) { state.session.type = el.dataset.v; render(true); },
+  effort(el) { state.session.effort = +el.dataset.v; render(true); },
+  add() {
+    const s = { ...state.session };
+    state.days[state.logDay].sessions.push(s);
+    toast(`Session added · ${sessionLoad(s)} load`);
+    render(true);
+  },
+  del(el) { state.days[state.logDay].sessions.splice(+el.dataset.n, 1); toast('Session removed'); render(true); },
+  day(el) { state.sel = +el.dataset.i; render(true); },
+  editday() { state.logDay = state.sel; state.draft = null; state.logPane = 'checkin'; state.tab = 'log'; render(); },
+  toggle(el) {
+    const k = el.dataset.k;
+    const r = { remind: 'on', bed: 'bed', logrem: 'log', sound: 'sound' }[k];
+    if (r) state.remind[r] = !state.remind[r]; else if (k === 'wearable') state.wearable = !state.wearable; else state.share[k] = !state.share[k];
+    render(true);
+  },
+  goal(el) { state.sleepGoal = clamp(state.sleepGoal + +el.dataset.v, 6, 11); render(true); },
+};
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]');
+  if (el && !el.disabled) ACTIONS[el.dataset.a](el, e);
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'sleep') {
+    state.draft.sleep = +t.value;
+    t.style.setProperty('--p', rangePct(+t.value, 3, 12));
+    $('sleep-out').textContent = hours(+t.value).replace(' min', ' m');
+  }
+  if (t.id === 'minutes') {
+    const s = state.session;
+    s.minutes = +t.value;
+    t.style.setProperty('--p', rangePct(s.minutes, 10, 180));
+    $('minutes-out').textContent = `${t.value} min`;
+    $('calc-total').textContent = s.minutes * s.effort;
+    $('calc').textContent = `${s.minutes} min × effort ${s.effort}`;
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'remind-time') state.remind.time = e.target.value;
+  if (e.target.id === 'bed-time') state.remind.bedTime = e.target.value;
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.sheet) { state.sheet = null; renderSheet(); } });
+
+function fit() {
+  const wide = matchMedia('(min-width: 800px)').matches;
+  const stand = $('stand'), device = $('device');
+  if (!wide) { stand.style.width = stand.style.height = ''; device.style.transform = ''; return; }
+  const s = clamp((innerHeight - 40) / 880, 0.5, 1.25);
+  device.style.transform = `scale(${s})`;
+  stand.style.width = `${414 * s}px`;
+  stand.style.height = `${880 * s}px`;
+}
+addEventListener('resize', fit);
+fit();
+$('clock').textContent = new Date().toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit', hour12: false }).replace(/^0/, '');
+render();
+</script>
+</body></html>
